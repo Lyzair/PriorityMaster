@@ -130,7 +130,8 @@ namespace PriorityMod.PatchesV6.Compat
 
         private static void AddModToIgnoredConfigList()
         {
-            var ignoredField = Reflection.Field("Multiplayer.Client.JoinData", "ignoredConfigsModIds", true);
+            var ignoredField = Reflection.Field("Multiplayer.Client.Util.SyncConfigs", "ignoredConfigsModIds", true)
+                ?? Reflection.Field("Multiplayer.Client.JoinData", "ignoredConfigsModIds", true);
             if (ignoredField == null)
             {
                 Log.Warning("[PriorityMaster - Multiplayer Compat] Couldn't add mod to ignored mod configs for syncing - couldn't find field 'ignoredConfigsModIds");
